@@ -77,7 +77,7 @@ async function pollPair(){
  }catch(e){clearInterval(pollTimer);pollTimer=null;$('qrHint').textContent=e.message;$('qrHint').style.color='#ff9b9b'}
 }
 async function startQr(){
- if(!workerUrl()){ status('One-time setup required before QR sign-in.'); $('workerUrl').value=''; $('settings').classList.remove('hidden'); return; }
+ if(!workerUrl()){ status('QR sign-in is not connected yet. Open the gear menu to connect the pairing service.'); $('welcomeTitle').textContent='Discord is ready to connect.'; $('welcomeText').textContent='The secure QR pairing service has not been connected yet. You can browse this screen, and connect the service once from the gear menu when it is ready.'; $('connect').textContent='QR sign-in not connected'; $('connect').disabled=true; return; }
  const button=$('connect');setBusy(button,true,'Preparing QR…');status('Creating a secure pairing session…');
  try{
   const res=await fetch(workerUrl()+'/pair/start',{method:'POST',headers:{'Content-Type':'application/json'},body:'{}'});
@@ -97,7 +97,7 @@ function signout(){
  $('sideGuilds').textContent='Sign in to load your Discord servers.';$('rightGuilds').textContent='Sign in to see your server list.';
  $('welcomeTitle').textContent='Your Discord, inside Lumio.';$('welcomeText').textContent='Scan a QR code with your phone to securely connect your Discord account.';$('connect').textContent='Sign in with QR code';status('Signed out.');
 }
-$('connect').addEventListener('click',()=>{if(profile){signout();return}startQr()});
+$('connect').addEventListener('click',()=>{if(profile){signout();return}if(!workerUrl()){status('Open the gear menu to finish the one-time pairing setup.');return}startQr()});
 $('settingsBtn').addEventListener('click',()=>{$('workerUrl').value=savedWorker();$('settings').classList.remove('hidden')});
 $('saveWorker').addEventListener('click',async()=>{
  const value=$('workerUrl').value.trim().replace(/\/$/,'');
