@@ -17,6 +17,18 @@ body{min-height:100vh;display:grid;place-items:center;padding:32px}
 main{width:min(1120px,100%);min-height:calc(100vh - 64px);display:flex;align-items:center;justify-content:center}.hero{width:100%;text-align:center;animation:heroSettle .8s cubic-bezier(.2,.8,.2,1) both}@keyframes heroSettle{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 h1{margin:0;color:#080808;font-size:clamp(64px,13vw,156px);font-weight:800;letter-spacing:-.095em;line-height:.88;text-align:center;position:relative;z-index:1;display:flex;justify-content:center}h1 span{display:inline-block;opacity:0;transform:translateY(46px) rotate(8deg) scale(.82);filter:blur(10px);animation:letterReveal .85s cubic-bezier(.16,1,.3,1) calc(.12s + var(--letter)*.105s) forwards}h1 span:nth-child(2),h1 span:nth-child(5){letter-spacing:-.11em}@keyframes letterReveal{55%{opacity:1;filter:blur(0);transform:translateY(-7px) rotate(0) scale(1.04)}100%{opacity:1;filter:blur(0);transform:translateY(0) rotate(0) scale(1)}}
 .signature{width:min(680px,84vw);margin:42px auto 0;display:grid;gap:16px}
+.gate-button{appearance:none;border:1px solid #111;background:#080808;color:#fff;border-radius:999px;padding:15px 28px;margin:34px auto 0;min-width:172px;font:800 13px/1 "Syne",sans-serif;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:11px;box-shadow:0 10px 28px #00000012;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .25s,color .25s,box-shadow .25s}
+.gate-button:hover{transform:translateY(-3px);box-shadow:0 16px 34px #00000020}
+.gate-button:focus-visible{outline:3px solid #999;outline-offset:5px}
+.gate-button:disabled{cursor:wait;transform:scale(.97);background:#fff;color:#080808}
+.gate-button .gate-dot{width:6px;height:6px;border-radius:50%;background:currentColor;box-shadow:0 0 0 4px #ffffff20}
+.gate-status{min-height:22px;margin:15px 0 0;text-align:center;font:700 11px/1.5 "Syne",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#555;opacity:0;transform:translateY(7px);transition:opacity .3s,transform .3s}
+.gate-status.show{opacity:1;transform:translateY(0)}
+body.gate-opening .hero{animation:gateExit .95s cubic-bezier(.7,0,.2,1) forwards}
+body.gate-opening .gate-button{background:#fff;color:#080808;border-color:#080808}
+body.gate-opening .signature{animation:signatureExit .65s ease-in forwards}
+@keyframes gateExit{0%{opacity:1;transform:scale(1);filter:blur(0)}55%{opacity:.8;transform:scale(1.035);filter:blur(2px)}100%{opacity:0;transform:scale(.94) translateY(-18px);filter:blur(14px)}}
+@keyframes signatureExit{to{opacity:0;transform:scaleX(.35);filter:blur(8px)}}
 .line-track{height:3px;width:100%;overflow:hidden;background:#e7e7e7;position:relative;border-radius:99px}
 .line-track::after{content:"";position:absolute;inset:0;background:#090909;transform:scaleX(0);transform-origin:left;animation:lineDraw 1.15s cubic-bezier(.2,.75,.2,1) .2s both,lineSweep 3.8s ease-in-out 1.6s infinite}
 .blocks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;gap:9px;height:76px}
@@ -50,7 +62,29 @@ h1{margin:0;color:#080808;font-size:clamp(64px,13vw,156px);font-weight:800;lette
       <div class="blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
       <div class="line-track"></div>
     </div>
+    <button class="gate-button" id="gateButton" type="button"><span class="gate-dot" aria-hidden="true"></span><span id="gateButtonText">Gatekept</span></button>
+    <p class="gate-status" id="gateStatus" role="status" aria-live="polite"></p>
   </section>
 </main>
+<script>
+(()=> {
+ const button=document.getElementById('gateButton');
+ const label=document.getElementById('gateButtonText');
+ const status=document.getElementById('gateStatus');
+ if(!button||!label||!status)return;
+ const destination='https://raw.githack.com/dhisjwhd-svg/lumio-assets/c2489de62274a66698e09369a2f1312fffaad0be/Niche-Animes-Movies.html';
+ let opening=false;
+ button.addEventListener('click',()=>{
+   if(opening)return;
+   opening=true;
+   button.disabled=true;
+   label.textContent='Gate is opening';
+   status.textContent='ACCESS GRANTED  /  OPENING GATE';
+   status.classList.add('show');
+   document.body.classList.add('gate-opening');
+   window.setTimeout(()=>{window.location.href=destination;},1050);
+ });
+})();
+</script>
 </body>
 </html>
