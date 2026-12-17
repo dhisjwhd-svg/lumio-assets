@@ -103,7 +103,7 @@ $('saveWorker').addEventListener('click',async()=>{
  const value=$('workerUrl').value.trim().replace(/\/$/,'');
  try{const u=new URL(value);if(u.protocol!=='https:')throw new Error();}catch{$('workerUrl').focus();alert('Enter your HTTPS Cloudflare Worker URL.');return}
  try{const r=await fetch(value+'/health');const d=await r.json();if(!r.ok||!d.ok)throw new Error(d.error||'Worker health check failed.');
-  localStorage.setItem('lumioDiscordWorker',value);$('settings').classList.add('hidden');status('Secure pairing Worker connected.');}
+  localStorage.setItem('lumioDiscordWorker',value);$('settings').classList.add('hidden');$('connect').disabled=false;$('connect').textContent='Sign in with QR code';status('Secure pairing Worker connected.');}
  catch(e){alert('Could not reach the Worker. Check its URL, deployment, and APP_ORIGIN setting.');}
 });
 $('cancelSettings').addEventListener('click',()=>$('settings').classList.add('hidden'));
