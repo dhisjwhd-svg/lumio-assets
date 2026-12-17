@@ -35,13 +35,16 @@ async function startLogin(){
  const id=localStorage.getItem('lumioDiscordClientId');
  if(!id){$('settings').classList.remove('hidden');return}
  if(!crypto.subtle){status('Secure sign-in requires a modern HTTPS browser.');return}
- const verifier=b64(random(32)),state=b64(random(24)),ch=await challenge(verifier);
- sessionStorage.setItem('lumioDiscordVerifier',verifier);sessionStorage.setItem('lumioDiscordState',state);
- const u=new URL('https://discord.com/oauth2/authorize');
- u.searchParams.set('client_id',id);u.searchParams.set('response_type','code');u.searchParams.set('redirect_uri',redirect);
- u.searchParams.set('scope','identify guilds');u.searchParams.set('state',state);u.searchParams.set('code_challenge',ch);u.searchParams.set('code_challenge_method','S256');
- const w=window.open(u.toString(),'lumio-discord-auth','popup,width=560,height=760');
- if(!w)status('Allow pop-ups for this site, then try again.');else status('Finish sign-in in the Discord window.');
+ const w=window.open('about:blank','lumio-discord-auth','popup,width=560,height=760');
+ if(!w){status('Allow pop-ups for this site, then try again.');return}
+ try{
+  const verifier=b64(random(32)),state=b64(random(24)),ch=await challenge(verifier);
+  sessionStorage.setItem('lumioDiscordVerifier',verifier);sessionStorage.setItem('lumioDiscordState',state);
+  const u=new URL('https://discord.com/oauth2/authorize');
+  u.searchParams.set('client_id',id);u.searchParams.set('response_type','code');u.searchParams.set('redirect_uri',redirect);
+  u.searchParams.set('scope','identify guilds');u.searchParams.set('state',state);u.searchParams.set('code_challenge',ch);u.searchParams.set('code_challenge_method','S256');
+  w.location=u.toString();status('Finish sign-in in the Discord window.');
+ }catch(error){w.close();throw error}
 }
 async function exchange(code,state){
  if(state!==sessionStorage.getItem('lumioDiscordState'))throw new Error('Sign-in check failed. Please try again.');
