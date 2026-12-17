@@ -110,6 +110,6 @@ $('cancelSettings').addEventListener('click',()=>$('settings').classList.add('hi
 $('refreshQr').addEventListener('click',()=>{closeQr();startQr()});
 $('cancelQr').addEventListener('click',closeQr);
 $('signout').addEventListener('click',signout);
-if(savedWorker())fetch(savedWorker()+'/health').then(r=>r.json()).then(d=>{if(d.ok)status('QR sign-in ready.')}).catch(()=>{});
+if(savedWorker()){fetch(savedWorker()+'/health',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d.ok){status('Secure QR sign-in ready.');startQr()}else status('Discord pairing service needs attention. Open settings to check it.');}).catch(()=>status('Could not reach the pairing service. Open settings to check the Worker URL.'));}
 })();
 </script></body></html>
