@@ -14,14 +14,24 @@
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:#fff}
 body{min-height:100vh;display:grid;place-items:center;padding:32px}
-main{width:min(1120px,100%);min-height:calc(100vh - 64px);display:flex;align-items:center;justify-content:center}
-h1{margin:0;color:#080808;font-size:clamp(64px,13vw,156px);font-weight:800;letter-spacing:-.095em;line-height:.88;text-align:center}
-@media(max-width:600px){body{padding:20px}main{min-height:calc(100vh - 40px)}h1{font-size:clamp(58px,17vw,100px)}}
+main{width:min(1120px,100%);min-height:calc(100vh - 64px);display:flex;align-items:center;justify-content:center}.hero{width:100%;text-align:center;animation:heroSettle .8s cubic-bezier(.2,.8,.2,1) both}@keyframes heroSettle{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+h1{margin:0;color:#080808;font-size:clamp(64px,13vw,156px);font-weight:800;letter-spacing:-.095em;line-height:.88;text-align:center;position:relative;z-index:1}
+.signature{width:min(620px,82vw);margin:34px auto 0;display:grid;gap:12px}
+.line-track{height:2px;width:100%;overflow:hidden;background:#ededed;position:relative}
+.line-track::after{content:"";position:absolute;inset:0;background:#090909;transform:scaleX(0);transform-origin:left;animation:lineDraw 1.05s cubic-bezier(.2,.75,.2,1) .24s forwards}
+.blocks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:7px;height:34px}
+.blocks span{display:block;background:#090909;transform:scaleY(0);transform-origin:bottom;animation:blockRise .52s cubic-bezier(.2,.8,.2,1) forwards}
+.blocks span:nth-child(1){animation-delay:.35s}.blocks span:nth-child(2){animation-delay:.4s}.blocks span:nth-child(3){animation-delay:.45s}.blocks span:nth-child(4){animation-delay:.5s}.blocks span:nth-child(5){animation-delay:.55s}.blocks span:nth-child(6){animation-delay:.6s}.blocks span:nth-child(7){animation-delay:.65s}.blocks span:nth-child(8){animation-delay:.7s}.blocks span:nth-child(9){animation-delay:.75s}.blocks span:nth-child(10){animation-delay:.8s}.blocks span:nth-child(11){animation-delay:.85s}.blocks span:nth-child(12){animation-delay:.9s}
+.blocks span:nth-child(3n){background:#d9d9d9}.blocks span:nth-child(4n){transform-origin:top}
+@keyframes lineDraw{to{transform:scaleX(1)}}
+@keyframes blockRise{to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.line-track::after,.blocks span{animation:none;transform:scale(1)}}
+@media(max-width:600px){body{padding:20px}main{min-height:calc(100vh - 40px)}h1{font-size:clamp(58px,17vw,100px)}.signature{margin-top:26px;gap:9px}.blocks{height:25px;gap:5px}}
 </style>
 </head>
 <body>
 <main aria-label="Our niche">
-  <h1>Niches</h1>
+  <section class="hero" aria-label="Niches title animation">\n    <h1>Niches</h1>\n    <div class="signature" aria-hidden="true">\n      <div class="line-track"></div>\n      <div class="blocks"><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>\n      <div class="line-track"></div>\n    </div>\n  </section>
 </main>
 </body>
 </html>
