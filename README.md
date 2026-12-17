@@ -23,11 +23,12 @@ A small, shared collection of HTML app modules and image files used by the LUMIO
 | [Netflix.html](assets/apps/Netflix.html) | Netflix-style app module |
 | [Spotify.html](assets/apps/Spotify.html) | Spotify-style music interface |
 | [Steam.html](assets/apps/Steam.html) | Steam-style gaming interface |
+| [Synthetiq-Player.html](assets/apps/Synthetiq-Player.html) | Companion guide for the native Synthetiq Player app, including official store links and module import steps |
 | [TFF.html](assets/apps/TFF.html) | The Forged Flowers profile page |
 | [Directory.html](assets/apps/directory/Directory.html) | Directory interface |
 | [linker.html](assets/apps/directory/linker.html) | Supporting directory-link page |
 
-These files are web documents, not native applications. Embedded services, sign-in, playback, and other third-party behavior depend on the external service and browser restrictions.
+These files are web documents, not native applications. `Synthetiq-Player.html` is a setup guide for the separate native mobile player; it does not run the player inside Lumio. Embedded services, sign-in, playback, and other third-party behavior depend on the external service and browser restrictions.
 
 ## Image inventory
 
