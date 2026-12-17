@@ -16,19 +16,29 @@ html,body{margin:0;min-height:100%;background:#fff}
 body{min-height:100vh;display:grid;place-items:center;padding:32px}
 main{width:min(1120px,100%);min-height:calc(100vh - 64px);display:flex;align-items:center;justify-content:center}.hero{width:100%;text-align:center;animation:heroSettle .8s cubic-bezier(.2,.8,.2,1) both}@keyframes heroSettle{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
 h1{margin:0;color:#080808;font-size:clamp(64px,13vw,156px);font-weight:800;letter-spacing:-.095em;line-height:.88;text-align:center;position:relative;z-index:1}
-.signature{width:min(620px,82vw);margin:34px auto 0;display:grid;gap:12px}
-.line-track{height:2px;width:100%;overflow:hidden;background:#ededed;position:relative}
-.line-track::after{content:"";position:absolute;inset:0;background:#090909;transform:scaleX(0);transform-origin:left;animation:lineDraw 1.15s cubic-bezier(.2,.75,.2,1) .3s both,lineSweep 3.8s ease-in-out 1.8s infinite}
-.blocks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:7px;height:34px}
-.blocks span{display:block;background:#090909;opacity:0;transform:scaleY(0);transform-origin:bottom;animation:blockRise .62s cubic-bezier(.2,.8,.2,1) forwards,blockGlow 2.6s ease-in-out 1.7s infinite alternate}
-.blocks span:nth-child(1){animation-delay:.35s}.blocks span:nth-child(2){animation-delay:.4s}.blocks span:nth-child(3){animation-delay:.45s}.blocks span:nth-child(4){animation-delay:.5s}.blocks span:nth-child(5){animation-delay:.55s}.blocks span:nth-child(6){animation-delay:.6s}.blocks span:nth-child(7){animation-delay:.65s}.blocks span:nth-child(8){animation-delay:.7s}.blocks span:nth-child(9){animation-delay:.75s}.blocks span:nth-child(10){animation-delay:.8s}.blocks span:nth-child(11){animation-delay:.85s}.blocks span:nth-child(12){animation-delay:.9s}
-.blocks span:nth-child(3n){background:#d9d9d9}.blocks span:nth-child(4n){transform-origin:top}
+.signature{width:min(680px,84vw);margin:42px auto 0;display:grid;gap:16px}
+.line-track{height:3px;width:100%;overflow:hidden;background:#e7e7e7;position:relative;border-radius:99px}
+.line-track::after{content:"";position:absolute;inset:0;background:#090909;transform:scaleX(0);transform-origin:left;animation:lineDraw 1.15s cubic-bezier(.2,.75,.2,1) .2s both,lineSweep 3.8s ease-in-out 1.6s infinite}
+.blocks{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;gap:9px;height:76px}
+.blocks span{display:block;width:100%;height:var(--block-height,52%);background:#090909;border-radius:3px 3px 1px 1px;opacity:0;transform:scaleY(.08);transform-origin:bottom;animation:blockRise .72s cubic-bezier(.2,.8,.2,1) var(--delay,0s) both,blockGlow 2.8s ease-in-out calc(var(--delay,0s) + 1.1s) infinite alternate}
+.blocks span:nth-child(1){--block-height:38%;--delay:.18s}
+.blocks span:nth-child(2){--block-height:66%;--delay:.24s}
+.blocks span:nth-child(3){--block-height:48%;--delay:.30s;background:#bcbcbc}
+.blocks span:nth-child(4){--block-height:88%;--delay:.36s}
+.blocks span:nth-child(5){--block-height:58%;--delay:.42s}
+.blocks span:nth-child(6){--block-height:100%;--delay:.48s;background:#bcbcbc}
+.blocks span:nth-child(7){--block-height:72%;--delay:.54s}
+.blocks span:nth-child(8){--block-height:42%;--delay:.60s}
+.blocks span:nth-child(9){--block-height:84%;--delay:.66s;background:#bcbcbc}
+.blocks span:nth-child(10){--block-height:56%;--delay:.72s}
+.blocks span:nth-child(11){--block-height:94%;--delay:.78s}
+.blocks span:nth-child(12){--block-height:46%;--delay:.84s;background:#bcbcbc}
 @keyframes lineDraw{to{transform:scaleX(1)}}
-@keyframes lineSweep{0%,100%{opacity:1;transform:scaleX(1);transform-origin:left}48%{opacity:.72;transform:scaleX(.82);transform-origin:right}52%{opacity:.72;transform:scaleX(.82);transform-origin:left}}
+@keyframes lineSweep{0%,100%{opacity:1;transform:scaleX(1);transform-origin:left}48%{opacity:.72;transform:scaleX(.84);transform-origin:right}52%{opacity:.72;transform:scaleX(.84);transform-origin:left}}
 @keyframes blockRise{to{opacity:1;transform:scaleY(1)}}
-@keyframes blockGlow{from{filter:brightness(1);opacity:1}to{filter:brightness(.72);opacity:.78}}
+@keyframes blockGlow{from{filter:brightness(1);opacity:1}to{filter:brightness(.68);opacity:.82}}
 @media(prefers-reduced-motion:reduce){.hero{animation:none}.line-track::after,.blocks span{animation:none;opacity:1;filter:none;transform:scale(1)}}
-@media(max-width:600px){body{padding:20px}main{min-height:calc(100vh - 40px)}h1{font-size:clamp(58px,17vw,100px)}.signature{margin-top:26px;gap:9px}.blocks{height:25px;gap:5px}}
+@media(max-width:600px){body{padding:20px}main{min-height:calc(100vh - 40px)}h1{font-size:clamp(58px,17vw,100px)}.signature{margin-top:30px;gap:11px}.blocks{height:58px;gap:5px}}
 </style>
 </head>
 <body>
