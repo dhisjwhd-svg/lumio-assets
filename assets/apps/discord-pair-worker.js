@@ -5,7 +5,7 @@
  * Register https://YOUR-WORKER.workers.dev/callback as the Discord OAuth2 redirect URI.
  */
 const cors = (env) => ({
-  "Access-Control-Allow-Origin": env.APP_ORIGIN || "https://raw.githack.com",
+  "Access-Control-Allow-Origin": env.APP_ORIGIN || "https://cdn.jsdelivr.net",
   "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
   "Access-Control-Allow-Headers": "Content-Type",
   "Vary": "Origin"
