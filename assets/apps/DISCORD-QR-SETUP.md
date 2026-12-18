@@ -13,7 +13,7 @@ Create a KV namespace and bind it to the Worker using the exact binding name:
 Add these Worker variables:
 
 - `DISCORD_CLIENT_ID`: the Application ID from your Discord Developer Application.
-- `APP_ORIGIN`: `https://raw.githack.com`
+- `APP_ORIGIN`: `https://cdn.jsdelivr.net`
 
 Add this Worker secret (use the Discord application's OAuth2 Client Secret):
 
