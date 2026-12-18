@@ -80,3 +80,14 @@ The `main` branch URLs follow the latest committed version after the host's cach
 ---
 
 This repository is the asset and module source. Project-level desktop setup and usage belong in the [LUMIO-OS repository](https://github.com/dhisjwhd-svg/LUMIO-OS).
+
+
+## Niche pages mirror
+
+The current Niche experience is maintained in [LUMIO-OS/apps/Niche.html](https://github.com/dhisjwhd-svg/LUMIO-OS/blob/main/apps/Niche.html). The root-level `Niche.html` in this repository is synchronized to that full six-category page. Latest branch URL:
+
+```text
+https://cdn.jsdelivr.net/gh/dhisjwhd-svg/lumio-assets@main/Niche.html
+```
+
+Do not replace this mirror with the older standalone directory-only page.
